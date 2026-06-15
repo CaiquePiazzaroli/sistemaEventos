@@ -248,7 +248,7 @@ public class BancoDados {
         Set<Participante> listaParticipantes = new HashSet<>();
 
         try {
-            String sql = "Select * from participantes as p inner join eventos as e on p.idEvento = e.id WHERE e.id = ?";
+            String sql = "Select * from participantes WHERE idEvento = ?";
             PreparedStatement ps = conexao.prepareStatement(sql);
             ps.setString(1, idEvento.toString());
             ResultSet rs = ps.executeQuery();
